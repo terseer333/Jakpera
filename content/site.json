@@ -1,0 +1,25 @@
+{
+  "name": "Jiimy",
+  "fullName": "TODO: full name",
+  "role": "Software Engineer",
+  "tagline": "I build reliable backends and clean interfaces — with AI in the loop.",
+  "bio": [
+    "TODO: paragraph 1 — introduce your background, engineering focus, and journey in Nigeria.",
+    "TODO: paragraph 2 — highlight full-stack work, backend systems, and AI-native engineering workflow."
+  ],
+  "location": "Nigeria",
+  "email": "TODO: email",
+  "resume": "/resume.pdf",
+  "githubUsername": "terseer333",
+  "socials": [
+    { "name": "GitHub", "url": "https://github.com/terseer333" },
+    { "name": "LinkedIn", "url": "TODO: LinkedIn URL" },
+    { "name": "X", "url": "TODO: X (Twitter) URL" },
+    { "name": "YouTube", "url": "TODO: YouTube URL" }
+  ],
+  "seo": {
+    "title": "Jakpera — Jiimy, Software Engineer",
+    "description": "TODO: concise SEO description for Jiimy's portfolio (Jakpera).",
+    "url": "TODO: production site URL"
+  }
+}

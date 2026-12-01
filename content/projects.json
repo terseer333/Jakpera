@@ -1,0 +1,108 @@
+[
+  {
+    "slug": "weddinghub",
+    "title": "WeddingHub",
+    "featured": true,
+    "order": 1,
+    "summary": "TODO: 1–2 sentence description of WeddingHub (includes password-reset email flow).",
+    "highlights": [
+      "Includes password-reset email flow",
+      "TODO: add additional highlight"
+    ],
+    "tech": ["Go", "PostgreSQL", "Render"],
+    "image": "/images/projects/weddinghub.webp",
+    "links": {
+      "github": "TODO: WeddingHub GitHub URL",
+      "live": "TODO: WeddingHub live URL"
+    },
+    "year": 2026,
+    "category": "fullstack"
+  },
+  {
+    "slug": "ascii-art-web",
+    "title": "ASCII Art Web",
+    "featured": true,
+    "order": 2,
+    "summary": "TODO: 1–2 sentence description of ASCII Art Web built with Go HTTP server and HTML/CSS.",
+    "highlights": [
+      "TODO: add highlight"
+    ],
+    "tech": ["Go", "HTTP Server", "HTML/CSS"],
+    "image": "/images/projects/ascii-art-web.webp",
+    "links": {
+      "github": "TODO: ASCII Art Web GitHub URL",
+      "live": "TODO: ASCII Art Web live URL"
+    },
+    "year": 2026,
+    "category": "fullstack"
+  },
+  {
+    "slug": "dispute-autopilot",
+    "title": "Dispute Autopilot",
+    "featured": true,
+    "order": 3,
+    "summary": "PayPal AI Hackathon 2026 team project — TODO: 1–2 sentence description.",
+    "highlights": [
+      "Built with a 6-person team for PayPal AI Hackathon 2026",
+      "TODO: add highlight"
+    ],
+    "tech": ["TODO: primary tech"],
+    "image": "/images/projects/dispute-autopilot.webp",
+    "links": {
+      "github": "TODO: Dispute Autopilot GitHub URL",
+      "live": "TODO: Dispute Autopilot live URL"
+    },
+    "year": 2026,
+    "category": "ai"
+  },
+  {
+    "slug": "jimmy",
+    "title": "JIMMY — Personal AI Operating Assistant",
+    "featured": true,
+    "order": 4,
+    "summary": "TODO: 1–2 sentence description of JIMMY, a personal AI operating assistant.",
+    "highlights": [
+      "TODO: add highlight"
+    ],
+    "tech": ["Python", "FastAPI", "PySide6"],
+    "image": "/images/projects/jimmy.webp",
+    "links": {
+      "github": "TODO: JIMMY GitHub URL",
+      "live": "TODO: JIMMY live or demo URL"
+    },
+    "year": 2026,
+    "category": "ai"
+  },
+  {
+    "slug": "todo-other-project-1",
+    "title": "TODO: Non-featured Project 1",
+    "featured": false,
+    "order": 5,
+    "summary": "TODO: 1–2 sentence description for another noteworthy project.",
+    "highlights": ["TODO"],
+    "tech": ["Go", "TODO"],
+    "image": "/images/projects/placeholder.webp",
+    "links": {
+      "github": "TODO: GitHub URL",
+      "live": null
+    },
+    "year": 2026,
+    "category": "backend"
+  },
+  {
+    "slug": "todo-other-project-2",
+    "title": "TODO: Non-featured Project 2",
+    "featured": false,
+    "order": 6,
+    "summary": "TODO: 1–2 sentence description for another noteworthy CLI or developer tool.",
+    "highlights": ["TODO"],
+    "tech": ["Python", "TODO"],
+    "image": "/images/projects/placeholder.webp",
+    "links": {
+      "github": "TODO: GitHub URL",
+      "live": null
+    },
+    "year": 2026,
+    "category": "tool"
+  }
+]

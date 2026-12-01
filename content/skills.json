@@ -1,0 +1,7 @@
+{
+  "Languages": ["Go", "Python", "JavaScript"],
+  "Frontend": ["React", "Tailwind CSS"],
+  "Backend": ["FastAPI", "net/http", "PostgreSQL"],
+  "Tools": ["Git", "Linux", "Render", "Vercel"],
+  "AI-native workflow": ["TODO: AI-native tools & workflows"]
+}

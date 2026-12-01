@@ -1,0 +1,28 @@
+[
+  {
+    "id": "learn2earn",
+    "org": "Learn2Earn NG",
+    "title": "Software Engineering Fellow",
+    "url": "TODO: Learn2Earn NG URL",
+    "start": "TODO: YYYY-MM",
+    "end": null,
+    "points": [
+      "TODO: Go fellowship and Zone01 curriculum milestones",
+      "TODO: backend systems and peer-reviewed projects built",
+      "TODO: engineering practices and collaboration highlights"
+    ]
+  },
+  {
+    "id": "paypal-ai-hackathon-2026",
+    "org": "PayPal AI Hackathon 2026",
+    "title": "Product & Submission Lead — Dispute Autopilot (6-person team)",
+    "url": "TODO: hackathon or project URL",
+    "start": "2026",
+    "end": "2026",
+    "points": [
+      "Served as Product & Submission Lead for Dispute Autopilot in a 6-person team.",
+      "TODO: describe the problem tackled and system design",
+      "TODO: describe your technical and product contributions"
+    ]
+  }
+]

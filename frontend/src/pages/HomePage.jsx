@@ -1,7 +1,15 @@
+import { About } from '../components/sections/About';
+import { Hero } from '../components/sections/Hero';
+import { Journey } from '../components/sections/Journey';
+import { site } from '../lib/content';
+
 export function HomePage() {
   return (
-    <div className="py-32">
-      <h1 className="font-heading text-4xl font-bold text-heading">Jakpera</h1>
-    </div>
+    <>
+      <title>{site.seo.title}</title>
+      <Hero />
+      <About />
+      <Journey />
+    </>
   );
 }

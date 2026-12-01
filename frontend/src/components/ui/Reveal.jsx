@@ -4,7 +4,7 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 export function Reveal({ children, delay = 0, className = '' }) {
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
     return <div className={className}>{children}</div>;
   }
 

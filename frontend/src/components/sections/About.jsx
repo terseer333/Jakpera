@@ -6,11 +6,7 @@ export function About() {
   const skillGroups = Object.entries(skills);
 
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className="py-[80px] md:py-[100px]"
-    >
+    <section id="about" aria-labelledby="about-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
         <SectionHeading number="01" title="About" id="about-heading" />
 
@@ -56,8 +52,8 @@ export function About() {
                 <img
                   src="/images/portrait.webp"
                   alt={`${site.name} portrait placeholder`}
-                  width="300"
-                  height="300"
+                  width="400"
+                  height="400"
                   loading="lazy"
                   className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />

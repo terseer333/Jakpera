@@ -34,9 +34,7 @@ export function Contact() {
   const [status, setStatus] = useState({ type: 'idle', text: '' });
 
   const hasRealEmail = !isTodoValue(site.email) && site.email.includes('@');
-  const mailtoHref = hasRealEmail
-    ? `mailto:${site.email}`
-    : 'mailto:?subject=Portfolio%20Inquiry';
+  const mailtoHref = hasRealEmail ? `mailto:${site.email}` : 'mailto:?subject=Portfolio%20Inquiry';
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -92,18 +90,14 @@ export function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="py-[80px] md:py-[100px]"
-    >
+    <section id="contact" aria-labelledby="contact-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
         <SectionHeading number="06" title="Get In Touch" id="contact-heading" />
 
         <div className="mx-auto max-w-2xl">
           <p className="mb-8 text-base leading-relaxed text-text sm:text-lg">
-            Whether you have a role, a backend or AI engineering problem, or just want to say
-            hello, my inbox is open.
+            Whether you have a role, a backend or AI engineering problem, or just want to say hello,
+            my inbox is open.
           </p>
 
           <form
@@ -127,10 +121,7 @@ export function Contact() {
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor="contact-name"
-                  className="mb-2 block font-mono text-xs text-heading"
-                >
+                <label htmlFor="contact-name" className="mb-2 block font-mono text-xs text-heading">
                   Name
                 </label>
                 <input

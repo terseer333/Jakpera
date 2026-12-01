@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { apiFetch } from '../lib/api';
+import { apiFetch, hasConfiguredApi } from '../lib/api';
 
 export function useGithubStats() {
   const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(hasConfiguredApi);
+  const [failed, setFailed] = useState(!hasConfiguredApi);
 
   useEffect(() => {
+    if (!hasConfiguredApi) return undefined;
     let active = true;
 
     apiFetch('/api/github/stats')

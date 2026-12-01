@@ -2,6 +2,8 @@ const RAW_BASE_URL = import.meta.env.VITE_API_URL || '';
 const BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
 const DEFAULT_TIMEOUT_MS = 4000;
 
+export const hasConfiguredApi = Boolean(BASE_URL) || Boolean(import.meta.env.DEV);
+
 export class ApiError extends Error {
   constructor(message, status, detail = null) {
     super(message);

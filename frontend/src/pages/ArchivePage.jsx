@@ -4,11 +4,17 @@ import { Link } from 'react-router';
 import { ProjectLinks } from '../components/sections/FeaturedProjects';
 import { Tag } from '../components/ui/Tag';
 import { useProjects } from '../hooks/useProjects';
-import { site } from '../lib/content';
+import { isValidUrl, site } from '../lib/content';
 
 export function ArchivePage() {
   const { projects } = useProjects();
   const [sortAsc, setSortAsc] = useState(false);
+
+  const baseUrl = isValidUrl(site.seo.url)
+    ? site.seo.url.replace(/\/+$/, '')
+    : 'https://jakpera.vercel.app';
+  const pageTitle = `Archive — ${site.name}`;
+  const description = `Complete project archive for ${site.name} (${site.role}).`;
 
   const sortedProjects = useMemo(() => {
     return [...projects].sort((a, b) => {
@@ -20,11 +26,18 @@ export function ArchivePage() {
 
   return (
     <>
-      <title>{`Archive — ${site.name}`}</title>
-      <meta
-        name="description"
-        content={`Complete project archive for ${site.name} (${site.seo.title}).`}
-      />
+      <title>{pageTitle}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={`${baseUrl}/archive`} />
+      <meta property="og:type" content="website" />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={`${baseUrl}/archive`} />
+      <meta property="og:image" content={`${baseUrl}/og-image.png`} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={`${baseUrl}/og-image.png`} />
 
       <section className="pt-32 pb-24">
         <Link
@@ -46,7 +59,11 @@ export function ArchivePage() {
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-border font-mono text-xs tracking-wider text-text/80 uppercase">
-                <th scope="col" aria-sort={sortAsc ? 'ascending' : 'descending'} className="py-3 pr-4">
+                <th
+                  scope="col"
+                  aria-sort={sortAsc ? 'ascending' : 'descending'}
+                  className="py-3 pr-4"
+                >
                   <button
                     type="button"
                     onClick={() => setSortAsc((prev) => !prev)}
@@ -72,10 +89,7 @@ export function ArchivePage() {
             </thead>
             <tbody className="divide-y divide-border/60">
               {sortedProjects.map((project) => (
-                <tr
-                  key={project.slug}
-                  className="transition-colors hover:bg-surface/80"
-                >
+                <tr key={project.slug} className="transition-colors hover:bg-surface/80">
                   <td className="py-4 pr-4 align-top font-mono text-sm text-accent">
                     {project.year}
                   </td>
@@ -85,7 +99,7 @@ export function ArchivePage() {
                       {project.category}
                     </div>
                   </td>
-                  <td className="hidden py-4 pr-4 align-top font-mono text-xs capitalize text-text sm:table-cell">
+                  <td className="hidden py-4 pr-4 align-top font-mono text-xs text-text capitalize sm:table-cell">
                     {project.category}
                   </td>
                   <td className="hidden py-4 pr-4 align-top md:table-cell">

@@ -1,40 +1,14 @@
-import { motion as Motion } from 'motion/react';
-import { useEffect, useState } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { site } from '../../lib/content';
 import { Button } from '../ui/Button';
 
-const TERMINAL_CMD = '$ whoami';
+const STAGGER_CLASS = 'motion-safe:animate-[hero-enter_0.45s_ease-out_both]';
 
 export function Hero() {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [typedLength, setTypedLength] = useState(() =>
-    prefersReducedMotion ? TERMINAL_CMD.length : 0
-  );
 
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setTypedLength(TERMINAL_CMD.length);
-      return undefined;
-    }
-
-    if (typedLength >= TERMINAL_CMD.length) return undefined;
-
-    const timer = setTimeout(() => {
-      setTypedLength((prev) => prev + 1);
-    }, 65);
-
-    return () => clearTimeout(timer);
-  }, [prefersReducedMotion, typedLength]);
-
-  const itemProps = (index) =>
-    prefersReducedMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.45, ease: 'easeOut', delay: index * 0.1 },
-        };
+  const staggerStyle = (index) =>
+    prefersReducedMotion ? undefined : { animationDelay: `${index * 100}ms` };
 
   const scrollToSection = (event, id) => {
     const target = document.getElementById(id);
@@ -48,42 +22,50 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-name"
-      className="flex min-h-[85vh] flex-col justify-center pt-28 pb-16 sm:pb-24"
+      className="flex min-h-screen flex-col justify-center pt-28 pb-16 sm:pb-24"
     >
-      <Motion.p
-        {...itemProps(0)}
-        className="mb-5 font-mono text-sm tracking-wide text-accent sm:text-base"
+      <p
+        style={staggerStyle(0)}
+        className={`mb-5 font-mono text-sm tracking-wide text-accent sm:text-base ${STAGGER_CLASS}`}
       >
-        <span>{TERMINAL_CMD.slice(0, typedLength)}</span>
-        {!prefersReducedMotion && typedLength < TERMINAL_CMD.length && (
-          <span aria-hidden="true" className="ml-0.5 inline-block h-4 w-2 animate-pulse bg-accent align-middle" />
-        )}
-      </Motion.p>
+        <span
+          className={
+            prefersReducedMotion
+              ? 'inline-block'
+              : 'inline-block [width:0ch] [animation:typing-whoami_0.75s_steps(8,end)_forwards,blink-caret_0.75s_step-end_2_forwards] overflow-hidden border-r-2 border-accent whitespace-nowrap'
+          }
+        >
+          $ whoami
+        </span>
+      </p>
 
-      <Motion.h1
+      <h1
         id="hero-name"
-        {...itemProps(1)}
-        className="font-heading text-[clamp(40px,8vw,80px)] leading-[1.05] font-bold tracking-tight text-heading"
+        style={staggerStyle(1)}
+        className={`font-heading text-[clamp(40px,8vw,80px)] leading-[1.05] font-bold tracking-tight text-heading ${STAGGER_CLASS}`}
       >
         {site.name}.
-      </Motion.h1>
+      </h1>
 
-      <Motion.p
-        {...itemProps(2)}
-        className="mt-3 font-heading text-[clamp(26px,4.5vw,52px)] leading-[1.12] font-bold tracking-tight text-text"
+      <p
+        style={staggerStyle(2)}
+        className={`mt-3 font-heading text-[clamp(26px,4.5vw,52px)] leading-[1.12] font-bold tracking-tight text-text ${STAGGER_CLASS}`}
       >
         {site.role} — {site.tagline}
-      </Motion.p>
+      </p>
 
-      <Motion.p
-        {...itemProps(3)}
-        className="mt-6 max-w-xl text-base leading-relaxed text-text sm:text-lg"
+      <p
+        style={staggerStyle(3)}
+        className={`mt-6 max-w-xl text-base leading-relaxed text-text sm:text-lg ${STAGGER_CLASS}`}
       >
         Based in {site.location}, building full-stack web applications, Go and Python services, and
         AI-native engineering workflows.
-      </Motion.p>
+      </p>
 
-      <Motion.div {...itemProps(4)} className="mt-10 flex flex-wrap items-center gap-4">
+      <div
+        style={staggerStyle(4)}
+        className={`mt-10 flex flex-wrap items-center gap-4 ${STAGGER_CLASS}`}
+      >
         <Button
           href="#work"
           variant="solid"
@@ -100,7 +82,7 @@ export function Hero() {
         >
           Get in touch
         </Button>
-      </Motion.div>
+      </div>
     </section>
   );
 }

@@ -3,14 +3,7 @@ import { useGithubStats } from '../../hooks/useGithubStats';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
-const LANG_COLORS = [
-  '#FFB547',
-  '#56B6C2',
-  '#98C379',
-  '#E06C75',
-  '#C678DD',
-  '#61AFEF',
-];
+const LANG_COLORS = ['#FFB547', '#56B6C2', '#98C379', '#E06C75', '#C678DD', '#61AFEF'];
 
 export function GithubStats() {
   const { stats, loading, failed } = useGithubStats();
@@ -22,8 +15,7 @@ export function GithubStats() {
         { label: 'Public Repos', value: stats.public_repos, icon: BookOpen },
         { label: 'Total Stars', value: stats.total_stars, icon: Star },
         { label: 'Followers', value: stats.followers, icon: Users },
-        ...(stats.contributions_last_year !== null &&
-        stats.contributions_last_year !== undefined
+        ...(stats.contributions_last_year !== null && stats.contributions_last_year !== undefined
           ? [
               {
                 label: 'Contributions (1y)',
@@ -36,11 +28,7 @@ export function GithubStats() {
     : [];
 
   return (
-    <section
-      id="github"
-      aria-labelledby="github-heading"
-      className="py-[80px] md:py-[100px]"
-    >
+    <section id="github" aria-labelledby="github-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
         <SectionHeading number="04" title="GitHub Activity" id="github-heading" />
 

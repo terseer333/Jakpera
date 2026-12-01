@@ -51,10 +51,10 @@ export function SocialLinks({ className = '' }) {
             ) : (
               <span
                 title={`${social.name} (${social.url})`}
-                aria-label={`${social.name} — link not yet configured`}
                 className="inline-flex cursor-default p-1.5 text-text/35"
               >
                 <BrandIcon name={social.name} />
+                <span className="sr-only">{social.name} link not yet configured</span>
               </span>
             )}
           </li>

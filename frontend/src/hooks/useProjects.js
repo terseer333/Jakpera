@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { apiFetch } from '../lib/api';
+import { apiFetch, hasConfiguredApi } from '../lib/api';
 import { projects as bundledProjects, sortProjects } from '../lib/content';
 
 export function useProjects() {
   const [projects, setProjects] = useState(() => sortProjects(bundledProjects));
 
   useEffect(() => {
+    if (!hasConfiguredApi) return undefined;
     let active = true;
 
     apiFetch('/api/projects')

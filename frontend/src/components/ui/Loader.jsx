@@ -1,4 +1,3 @@
-import { motion as Motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
@@ -32,7 +31,7 @@ export function Loader({ onComplete }) {
       onComplete?.();
     };
 
-    const timer = setTimeout(dismiss, 1400);
+    const timer = setTimeout(dismiss, 500);
     const onKeyDown = (event) => {
       if (event.key === 'Escape') dismiss();
     };
@@ -68,26 +67,20 @@ export function Loader({ onComplete }) {
         viewBox="0 0 64 64"
         fill="none"
         aria-hidden="true"
-        className="mb-6"
+        className="mb-6 animate-pulse"
       >
-        <Motion.path
+        <path
           d="M16 8H48L56 16V48L48 56H16L8 48V16L16 8Z"
           stroke="#FFB547"
           strokeWidth="2.5"
           strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0.4 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 0.75, ease: 'easeInOut' }}
         />
-        <Motion.path
+        <path
           d="M25 20H39V36.5C39 41.7467 34.7467 46 29.5 46C25.5 46 22.5 43.8 21.5 40.5"
           stroke="#FFB547"
           strokeWidth="3.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 0.55, delay: 0.45, ease: 'easeOut' }}
         />
       </svg>
 

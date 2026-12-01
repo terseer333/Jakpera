@@ -1,10 +1,8 @@
 import { Link } from 'react-router';
 
 const VARIANT_CLASSES = {
-  outline:
-    'border border-accent text-accent hover:bg-accent-soft focus-visible:bg-accent-soft',
-  solid:
-    'border border-accent bg-accent text-bg font-medium hover:bg-accent/90',
+  outline: 'border border-accent text-accent hover:bg-accent-soft focus-visible:bg-accent-soft',
+  solid: 'border border-accent bg-accent text-bg font-medium hover:bg-accent/90',
   ghost:
     'border border-border text-heading hover:border-accent hover:text-accent hover:bg-accent-soft',
 };

@@ -1,6 +1,4 @@
-import { motion as Motion } from 'motion/react';
 import { useRef, useState } from 'react';
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { isValidUrl, journey } from '../../lib/content';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -8,7 +6,6 @@ import { SectionHeading } from '../ui/SectionHeading';
 export function Journey() {
   const [activeIndex, setActiveIndex] = useState(0);
   const tabRefs = useRef([]);
-  const prefersReducedMotion = usePrefersReducedMotion();
 
   if (!journey.length) return null;
 
@@ -39,11 +36,7 @@ export function Journey() {
   };
 
   return (
-    <section
-      id="journey"
-      aria-labelledby="journey-heading"
-      className="py-[80px] md:py-[100px]"
-    >
+    <section id="journey" aria-labelledby="journey-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
         <SectionHeading number="02" title="Journey" id="journey-heading" />
 
@@ -51,7 +44,7 @@ export function Journey() {
           <div
             role="tablist"
             aria-label="Experience and education"
-            className="flex shrink-0 overflow-x-auto border-b border-border md:w-56 md:flex-col md:overflow-x-visible md:border-b-0 md:border-l"
+            className="relative flex shrink-0 overflow-x-auto border-b border-border md:w-56 md:flex-col md:overflow-x-visible md:border-b-0 md:border-l"
           >
             {journey.map((item, index) => {
               const isActive = index === activeIndex;
@@ -73,20 +66,12 @@ export function Journey() {
                     isActive ? 'bg-accent-soft text-accent' : 'text-text'
                   }`}
                 >
-                  {isActive &&
-                    (prefersReducedMotion ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute right-0 bottom-0 left-0 h-0.5 bg-accent md:top-0 md:right-auto md:bottom-0 md:left-0 md:h-auto md:w-0.5"
-                      />
-                    ) : (
-                      <Motion.span
-                        layoutId="journey-active-indicator"
-                        aria-hidden="true"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute right-0 bottom-0 left-0 h-0.5 bg-accent md:top-0 md:right-auto md:bottom-0 md:left-0 md:h-auto md:w-0.5"
-                      />
-                    ))}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute right-0 bottom-0 left-0 h-0.5 bg-accent transition-transform duration-200 md:top-0 md:right-auto md:bottom-0 md:left-0 md:h-auto md:w-0.5 ${
+                      isActive ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
+                    }`}
+                  />
                   <span className="whitespace-nowrap md:whitespace-normal">{item.org}</span>
                 </button>
               );

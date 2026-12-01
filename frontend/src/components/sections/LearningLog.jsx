@@ -11,11 +11,7 @@ export function LearningLog() {
   if (entries.length === 0) return null;
 
   return (
-    <section
-      id="learning"
-      aria-labelledby="learning-heading"
-      className="py-[80px] md:py-[100px]"
-    >
+    <section id="learning" aria-labelledby="learning-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
         <SectionHeading number="05" title="Learning Log" id="learning-heading" />
 
@@ -29,9 +25,7 @@ export function LearningLog() {
               <div className="rounded border border-border/80 bg-surface/70 p-5 transition-colors hover:border-accent/40">
                 <p className="font-mono text-xs text-accent">{entry.date}</p>
                 <div className="mt-1 flex items-center justify-between gap-3">
-                  <h3 className="font-heading text-lg font-semibold text-heading">
-                    {entry.topic}
-                  </h3>
+                  <h3 className="font-heading text-lg font-semibold text-heading">{entry.topic}</h3>
                   {isValidUrl(entry.link) && (
                     <a
                       href={entry.link}

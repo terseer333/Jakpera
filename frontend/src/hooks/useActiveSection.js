@@ -11,38 +11,42 @@ export function useActiveSection(enabled = true) {
       return undefined;
     }
 
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
-    if (elements.length === 0) return undefined;
+    let observer = null;
 
-    const visibleRatios = new Map();
+    const timer = setTimeout(() => {
+      const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+      if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          visibleRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-        });
+      const visibleRatios = new Map();
 
-        let bestId = '';
-        let bestRatio = 0;
-        for (const id of SECTION_IDS) {
-          const ratio = visibleRatios.get(id) ?? 0;
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            bestId = id;
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            visibleRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+
+          let bestId = '';
+          let bestRatio = 0;
+          for (const id of SECTION_IDS) {
+            const ratio = visibleRatios.get(id) ?? 0;
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestId = id;
+            }
           }
-        }
 
-        if (bestId) {
-          setActiveSection(bestId);
+          if (bestId) {
+            setActiveSection(bestId);
+          }
+        },
+        {
+          rootMargin: '-20% 0px -45% 0px',
+          threshold: [0, 0.15, 0.35, 0.6],
         }
-      },
-      {
-        rootMargin: '-20% 0px -45% 0px',
-        threshold: [0, 0.15, 0.35, 0.6],
-      }
-    );
+      );
 
-    elements.forEach((el) => observer.observe(el));
+      elements.forEach((el) => observer.observe(el));
+    }, 120);
 
     const handleScrollTop = () => {
       if (window.scrollY < 160) {
@@ -52,7 +56,8 @@ export function useActiveSection(enabled = true) {
     window.addEventListener('scroll', handleScrollTop, { passive: true });
 
     return () => {
-      observer.disconnect();
+      clearTimeout(timer);
+      observer?.disconnect();
       window.removeEventListener('scroll', handleScrollTop);
     };
   }, [enabled]);

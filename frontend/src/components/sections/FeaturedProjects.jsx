@@ -28,12 +28,9 @@ export function ProjectLinks({ links, title }) {
           <GithubMark />
         </a>
       ) : (
-        <span
-          title="GitHub URL TODO"
-          aria-label={`${title} GitHub link pending`}
-          className="p-1 text-text/35"
-        >
+        <span title="GitHub URL TODO" className="p-1 text-text/35">
           <GithubMark />
+          <span className="sr-only">{title} GitHub link pending</span>
         </span>
       )}
 
@@ -49,12 +46,9 @@ export function ProjectLinks({ links, title }) {
         </a>
       ) : (
         links?.live !== null && (
-          <span
-            title="Live URL TODO"
-            aria-label={`${title} live link pending`}
-            className="p-1 text-text/35"
-          >
+          <span title="Live URL TODO" className="p-1 text-text/35">
             <ExternalLink className="h-5 w-5" aria-hidden="true" />
+            <span className="sr-only">{title} live link pending</span>
           </span>
         )
       )}
@@ -66,11 +60,7 @@ export function FeaturedProjects({ projects }) {
   const featured = projects.filter((project) => project.featured);
 
   return (
-    <section
-      id="work"
-      aria-labelledby="work-heading"
-      className="py-[80px] md:py-[100px]"
-    >
+    <section id="work" aria-labelledby="work-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
         <SectionHeading number="03" title="Featured Work" id="work-heading" />
       </Reveal>
@@ -88,8 +78,8 @@ export function FeaturedProjects({ projects }) {
             <img
               src={project.image}
               alt={`${project.title} screenshot`}
-              width="1200"
-              height="750"
+              width="800"
+              height="500"
               loading="lazy"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
@@ -164,9 +154,7 @@ export function FeaturedProjects({ projects }) {
                   </ul>
 
                   <div
-                    className={`mt-5 flex ${
-                      isReversed ? 'md:justify-start' : 'md:justify-end'
-                    }`}
+                    className={`mt-5 flex ${isReversed ? 'md:justify-start' : 'md:justify-end'}`}
                   >
                     <ProjectLinks links={project.links} title={project.title} />
                   </div>

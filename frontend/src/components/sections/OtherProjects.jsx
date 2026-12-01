@@ -13,10 +13,7 @@ export function OtherProjects({ projects }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showAll, setShowAll] = useState(false);
 
-  const nonFeatured = useMemo(
-    () => projects.filter((project) => !project.featured),
-    [projects]
-  );
+  const nonFeatured = useMemo(() => projects.filter((project) => !project.featured), [projects]);
 
   const filtered = useMemo(() => {
     if (selectedCategory === 'all') return nonFeatured;
@@ -111,11 +108,7 @@ export function OtherProjects({ projects }) {
 
         {filtered.length > INITIAL_VISIBLE && (
           <div className="mt-10 flex justify-center">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setShowAll((prev) => !prev)}
-            >
+            <Button type="button" variant="outline" onClick={() => setShowAll((prev) => !prev)}>
               {showAll ? 'Show less' : 'Show more'}
             </Button>
           </div>

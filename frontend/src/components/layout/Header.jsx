@@ -133,12 +133,7 @@ export function Header() {
               })}
             </ol>
 
-            <Button
-              href={site.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="sm"
-            >
+            <Button href={site.resume} target="_blank" rel="noopener noreferrer" size="sm">
               Résumé
             </Button>
           </nav>

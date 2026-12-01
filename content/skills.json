@@ -1,7 +1,33 @@
 {
-  "Languages": ["Go", "Python", "JavaScript"],
-  "Frontend": ["React", "Tailwind CSS"],
-  "Backend": ["FastAPI", "net/http", "PostgreSQL"],
-  "Tools": ["Git", "Linux", "Render", "Vercel"],
-  "AI-native workflow": ["TODO: AI-native tools & workflows"]
+  "Languages": [
+    "Go",
+    "Python",
+    "JavaScript"
+  ],
+  "Frontend": [
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "HTML5 & CSS3"
+  ],
+  "Backend": [
+    "Go net/http",
+    "FastAPI",
+    "Node.js & Express",
+    "PostgreSQL",
+    "REST APIs"
+  ],
+  "Tools": [
+    "Git & GitHub",
+    "Linux / Ubuntu",
+    "VS Code",
+    "Render",
+    "Vercel"
+  ],
+  "AI-native workflow": [
+    "AI-assisted programming",
+    "Prompt engineering",
+    "Reviewing AI-generated code",
+    "AI-supported research"
+  ]
 }

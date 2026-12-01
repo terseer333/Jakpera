@@ -1,27 +1,31 @@
 {
-  "name": "Jiimy",
-  "fullName": "TODO: full name",
+  "name": "Akpera James Terese",
+  "fullName": "Akpera James Terese",
   "role": "Software Engineer",
   "tagline": "I build reliable backends and clean interfaces — with AI in the loop.",
   "intro": "Based in Nigeria, building full-stack web applications, Go and Python services, and AI-native engineering workflows.",
-  "contactBlurb": "Whether you have a role, a backend or AI engineering problem, or just want to say hello, my inbox is open.",
+  "contactBlurb": "Whether you have an internship or role, a backend or AI engineering problem, or just want to say hello, my inbox is open.",
   "bio": [
-    "TODO: paragraph 1 — introduce your background, engineering focus, and journey in Nigeria.",
-    "TODO: paragraph 2 — highlight full-stack work, backend systems, and AI-native engineering workflow."
+    "I'm Akpera James. I'm a software engineering fellow at Learn2Earn NG, where I build backend and full-stack projects in Go, and I also work with Python and JavaScript. I came into software from engineering: I hold a National Diploma in Mechanical Engineering, and that background shaped how I work — break the problem down, find the fault, fix it properly.",
+    "My recent work includes WeddingHub, a Go and PostgreSQL web app deployed on Render with role-based dashboards and a secure password-reset flow, and Dispute Autopilot, an AI agent for PayPal disputes built with my team at the PayPal AI Hackathon 2026. I work in an AI-native way: I use AI tools to plan, code and research, and I review and test what they produce instead of trusting it blindly."
   ],
   "location": "Nigeria",
-  "email": "TODO: email",
+  "email": "terseerterese4@gmail.com",
   "resume": "/resume.pdf",
   "githubUsername": "terseer333",
   "socials": [
-    { "name": "GitHub", "url": "https://github.com/terseer333" },
-    { "name": "LinkedIn", "url": "TODO: LinkedIn URL" },
-    { "name": "X", "url": "TODO: X (Twitter) URL" },
-    { "name": "YouTube", "url": "TODO: YouTube URL" }
+    {
+      "name": "GitHub",
+      "url": "https://github.com/terseer333"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/james-akpera-22971b377"
+    }
   ],
   "seo": {
-    "title": "Jakpera — Jiimy, Software Engineer",
-    "description": "TODO: concise SEO description for Jiimy's portfolio (Jakpera).",
+    "title": "Jakpera",
+    "description": "Portfolio of Akpera James Terese, a software engineer in Nigeria building Go, Python and React applications with an AI-native workflow.",
     "url": "TODO: production site URL"
   }
 }

@@ -1,14 +1,26 @@
 [
   {
     "date": "2026-12",
-    "topic": "TODO: Learning topic 1",
-    "note": "TODO: one line on what you're currently studying or building",
-    "link": null
+    "topic": "Building my portfolio end to end",
+    "note": "Planning architecture, writing a technical spec and reviewing AI-built React + FastAPI code before deployment.",
+    "link": "https://github.com/terseer333/Jakpera"
   },
   {
     "date": "2026-11",
-    "topic": "TODO: Learning topic 2",
-    "note": "TODO: one line on a key takeaway or experiment",
+    "topic": "Desktop apps with PySide6",
+    "note": "Building JIMMY, a voice-first personal AI assistant that runs on my laptop.",
+    "link": null
+  },
+  {
+    "date": "2026-10",
+    "topic": "AI agents and product delivery",
+    "note": "Led product and submission for Dispute Autopilot at the PayPal AI Hackathon 2026.",
+    "link": null
+  },
+  {
+    "date": "2026-10",
+    "topic": "Secure password reset in Go",
+    "note": "Hashed reset tokens, expiry and rate limiting for WeddingHub.",
     "link": null
   }
 ]

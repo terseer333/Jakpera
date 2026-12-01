@@ -4,34 +4,22 @@
     "title": "WeddingHub",
     "featured": true,
     "order": 1,
-    "summary": "TODO: 1–2 sentence description of WeddingHub (includes password-reset email flow).",
+    "summary": "A wedding management web app built with Go and PostgreSQL and deployed on Render. Couples invite guests and committee members through links, and each role gets its own dashboard.",
     "highlights": [
-      "Includes password-reset email flow",
-      "TODO: add additional highlight"
+      "Owner, guest and committee dashboards reached through invitation links, plus an admin dashboard",
+      "Secure password reset: hashed tokens, 30-minute expiry, rate limiting and email delivery"
     ],
-    "tech": ["Go", "PostgreSQL", "Render"],
+    "tech": [
+      "Go",
+      "PostgreSQL",
+      "JavaScript",
+      "HTML/CSS",
+      "Render"
+    ],
     "image": "/images/projects/weddinghub.webp",
     "links": {
-      "github": "TODO: WeddingHub GitHub URL",
-      "live": "TODO: WeddingHub live URL"
-    },
-    "year": 2026,
-    "category": "fullstack"
-  },
-  {
-    "slug": "ascii-art-web",
-    "title": "ASCII Art Web",
-    "featured": true,
-    "order": 2,
-    "summary": "TODO: 1–2 sentence description of ASCII Art Web built with Go HTTP server and HTML/CSS.",
-    "highlights": [
-      "TODO: add highlight"
-    ],
-    "tech": ["Go", "HTTP Server", "HTML/CSS"],
-    "image": "/images/projects/ascii-art-web.webp",
-    "links": {
-      "github": "TODO: ASCII Art Web GitHub URL",
-      "live": "TODO: ASCII Art Web live URL"
+      "github": "https://github.com/terseer333/weddinghub",
+      "live": null
     },
     "year": 2026,
     "category": "fullstack"
@@ -40,17 +28,21 @@
     "slug": "dispute-autopilot",
     "title": "Dispute Autopilot",
     "featured": true,
-    "order": 3,
-    "summary": "PayPal AI Hackathon 2026 team project — TODO: 1–2 sentence description.",
+    "order": 2,
+    "summary": "An AI-assisted PayPal dispute-defence system that stores tamper-proof payment evidence, ranks disputes by money at risk and deadline, drafts evidence-backed rebuttals, verifies them against PayPal's Seller Protection rules in plain Go code, and requires human approval before submitting.",
     "highlights": [
-      "Built with a 6-person team for PayPal AI Hackathon 2026",
-      "TODO: add highlight"
+      "Built a 40-scenario test set with baseline results",
+      "Owned rules compliance, README, demo video and Devpost submission"
     ],
-    "tech": ["TODO: primary tech"],
+    "tech": [
+      "Go",
+      "AI agent",
+      "PayPal Disputes API"
+    ],
     "image": "/images/projects/dispute-autopilot.webp",
     "links": {
-      "github": "TODO: Dispute Autopilot GitHub URL",
-      "live": "TODO: Dispute Autopilot live URL"
+      "github": null,
+      "live": null
     },
     "year": 2026,
     "category": "ai"
@@ -59,47 +51,177 @@
     "slug": "jimmy",
     "title": "JIMMY — Personal AI Operating Assistant",
     "featured": true,
-    "order": 4,
-    "summary": "TODO: 1–2 sentence description of JIMMY, a personal AI operating assistant.",
+    "order": 3,
+    "summary": "A desktop AI assistant that starts with my laptop and is built around voice: speak to it and it answers aloud, with an optional text box. Work in progress.",
     "highlights": [
-      "TODO: add highlight"
+      "Python FastAPI backend with a PySide6 desktop interface",
+      "Voice in, voice out as the core interaction"
     ],
-    "tech": ["Python", "FastAPI", "PySide6"],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "PySide6"
+    ],
     "image": "/images/projects/jimmy.webp",
     "links": {
-      "github": "TODO: JIMMY GitHub URL",
-      "live": "TODO: JIMMY live or demo URL"
+      "github": "https://github.com/terseer333/jimmy-ai",
+      "live": null
     },
     "year": 2026,
     "category": "ai"
   },
   {
-    "slug": "todo-other-project-1",
-    "title": "TODO: Non-featured Project 1",
-    "featured": false,
-    "order": 5,
-    "summary": "TODO: 1–2 sentence description for another noteworthy project.",
-    "highlights": ["TODO"],
-    "tech": ["Go", "TODO"],
-    "image": "/images/projects/placeholder.webp",
+    "slug": "ascii-art-web",
+    "title": "ASCII Art Web",
+    "featured": true,
+    "order": 4,
+    "summary": "A Go web server that turns text into ASCII art banners, with a file-export feature for downloading the result as a .txt file.",
+    "highlights": [
+      "Go net/http and html/template only, with proper 400/404/500 error handling",
+      "Download endpoint with correct Content-Type, Content-Length and Content-Disposition headers"
+    ],
+    "tech": [
+      "Go",
+      "net/http",
+      "html/template"
+    ],
+    "image": "/images/projects/ascii-art-web.webp",
     "links": {
-      "github": "TODO: GitHub URL",
+      "github": null,
       "live": null
     },
     "year": 2026,
-    "category": "backend"
+    "category": "fullstack"
   },
   {
-    "slug": "todo-other-project-2",
-    "title": "TODO: Non-featured Project 2",
+    "slug": "jakpera",
+    "title": "Jakpera — This Portfolio",
     "featured": false,
-    "order": 6,
-    "summary": "TODO: 1–2 sentence description for another noteworthy CLI or developer tool.",
-    "highlights": ["TODO"],
-    "tech": ["Python", "TODO"],
+    "order": 5,
+    "summary": "This site. I planned the architecture and wrote the spec, then built it with AI-assisted development and reviewed the result.",
+    "highlights": [
+      "React front end with a Python FastAPI backend",
+      "Automated tests with pytest and Vitest"
+    ],
+    "tech": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "FastAPI"
+    ],
     "image": "/images/projects/placeholder.webp",
     "links": {
-      "github": "TODO: GitHub URL",
+      "github": "https://github.com/terseer333/Jakpera",
+      "live": null
+    },
+    "year": 2026,
+    "category": "fullstack"
+  },
+  {
+    "slug": "okada-connect",
+    "title": "Okada Connect",
+    "featured": false,
+    "order": 6,
+    "summary": "A concept for a platform connecting motorcycle-taxi riders with customers, using GPS and location-based rider discovery.",
+    "highlights": [
+      "Interface concepts, login experience and landing-page design"
+    ],
+    "tech": [
+      "Product design",
+      "GPS / location services"
+    ],
+    "image": "/images/projects/placeholder.webp",
+    "links": {
+      "github": "https://github.com/terseer333/okada_connect",
+      "live": null
+    },
+    "year": 2026,
+    "category": "frontend"
+  },
+  {
+    "slug": "go-reloaded",
+    "title": "go-reloaded",
+    "featured": false,
+    "order": 7,
+    "summary": "A Go command-line tool that edits text using inline commands such as (up), (low) and (cap), including multi-word versions.",
+    "highlights": [
+      "Text parsing and transformation in pure Go"
+    ],
+    "tech": [
+      "Go",
+      "CLI"
+    ],
+    "image": "/images/projects/placeholder.webp",
+    "links": {
+      "github": "https://github.com/terseer333/go-reloaded",
+      "live": null
+    },
+    "year": 2026,
+    "category": "tool"
+  },
+  {
+    "slug": "ascii-art",
+    "title": "ascii-art CLI",
+    "featured": false,
+    "order": 8,
+    "summary": "A Go command-line program that prints text as ASCII art banners, with a --color flag for colouring parts of the output.",
+    "highlights": [
+      "ANSI RGB colour flag",
+      "Fixed Windows line-ending and double-newline bugs"
+    ],
+    "tech": [
+      "Go",
+      "CLI"
+    ],
+    "image": "/images/projects/placeholder.webp",
+    "links": {
+      "github": "https://github.com/terseer333/ascii-art",
+      "live": null
+    },
+    "year": 2026,
+    "category": "tool"
+  },
+  {
+    "slug": "campusflow",
+    "title": "CampusFlow Helpdesk",
+    "featured": false,
+    "order": 9,
+    "summary": "A Python command-line helpdesk for campus support tickets: create, assign and track tickets, with automatic priority based on urgency and number of affected users. Work in progress.",
+    "highlights": [
+      "Input validation and priority calculation in a separate package",
+      "Unit tests for tickets and validation"
+    ],
+    "tech": [
+      "Python",
+      "CLI",
+      "Unit tests"
+    ],
+    "image": "/images/projects/placeholder.webp",
+    "links": {
+      "github": "https://github.com/terseer333/CampusFlow",
+      "live": null
+    },
+    "year": 2026,
+    "category": "tool"
+  },
+  {
+    "slug": "mystery-island",
+    "title": "Mystery Island — The Lost Lighthouse",
+    "featured": false,
+    "order": 10,
+    "summary": "A Python text-adventure game: explore the island, collect items, manage your energy and restore the lighthouse beacon to escape.",
+    "highlights": [
+      "Game logic separated from the entry point",
+      "Tests for movement, items and win conditions"
+    ],
+    "tech": [
+      "Python",
+      "CLI",
+      "Unit tests"
+    ],
+    "image": "/images/projects/placeholder.webp",
+    "links": {
+      "github": "https://github.com/terseer333/mystry_island",
       "live": null
     },
     "year": 2026,

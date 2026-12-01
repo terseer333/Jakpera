@@ -1,6 +1,7 @@
 import { site, skills } from '../../lib/content';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
+import { SkillGroupIcon, SkillIcon } from '../ui/SkillIcon';
 
 export function About() {
   const skillGroups = Object.entries(skills);
@@ -23,15 +24,14 @@ export function About() {
               <div className="grid gap-5 sm:grid-cols-2">
                 {skillGroups.map(([group, items]) => (
                   <div key={group} className="rounded border border-border/70 bg-surface/60 p-4">
-                    <h4 className="mb-2.5 font-mono text-xs tracking-wider text-accent uppercase">
-                      {group}
+                    <h4 className="mb-2.5 flex items-center gap-2 font-mono text-xs tracking-wider text-accent uppercase">
+                      <SkillGroupIcon group={group} />
+                      <span>{group}</span>
                     </h4>
-                    <ul className="space-y-1.5 font-mono text-xs text-text">
+                    <ul className="space-y-2 font-mono text-xs text-text">
                       {items.map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <span aria-hidden="true" className="text-accent">
-                            ▹
-                          </span>
+                        <li key={item} className="flex items-center gap-2.5">
+                          <SkillIcon name={item} />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -51,7 +51,7 @@ export function About() {
               <div className="relative overflow-hidden rounded border border-border bg-surface">
                 <img
                   src="/images/portrait.webp"
-                  alt={`${site.name} portrait placeholder`}
+                  alt={`${site.name} portrait`}
                   width="400"
                   height="400"
                   loading="lazy"

@@ -61,9 +61,3 @@ npm run test
 - **Backend (Render)**:
   - Blueprint in `render.yaml` (`rootDir: backend`, Python 3.12, `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/api/health`).
   - Configure secret environment variables (`ALLOWED_ORIGINS`, `GITHUB_TOKEN` optional, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`) in the Render dashboard.
-
-## Credits
-
-- **Design inspiration**: Inspired by [Brittany Chiang](https://brittanychiang.com/) v4 layout patterns and interactions.
-- **Typography** (SIL Open Font License 1.1 via Fontsource): `Space Grotesk Variable`, `Inter Variable`, and `JetBrains Mono Variable`.
-- **Icons**: [Lucide](https://lucide.dev/) (ISC) and custom inline brand SVGs.

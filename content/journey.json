@@ -3,26 +3,27 @@
     "id": "learn2earn",
     "org": "Learn2Earn NG",
     "title": "Software Engineering Fellow",
-    "url": "TODO: Learn2Earn NG URL",
+    "url": null,
     "start": "TODO: YYYY-MM",
     "end": null,
     "points": [
-      "TODO: Go fellowship and Zone01 curriculum milestones",
-      "TODO: backend systems and peer-reviewed projects built",
-      "TODO: engineering practices and collaboration highlights"
+      "Building command-line and web projects in Go, including go-reloaded, ascii-art and ascii-art-web.",
+      "Built ascii-art-web: a Go HTTP server with HTML templates, input validation and proper 400/404/500 error handling, split into handler and logic packages.",
+      "Added a file-export feature that serves .txt downloads with the correct HTTP headers (Content-Type, Content-Length, Content-Disposition).",
+      "Fixed cross-platform line-ending bugs and added an ANSI colour flag to the ascii-art CLI."
     ]
   },
   {
     "id": "paypal-ai-hackathon-2026",
     "org": "PayPal AI Hackathon 2026",
-    "title": "Product & Submission Lead — Dispute Autopilot (6-person team)",
-    "url": "TODO: hackathon or project URL",
-    "start": "2026",
-    "end": "2026",
+    "title": "Product & Submission Lead — Dispute Autopilot",
+    "url": null,
+    "start": "Oct 2026",
+    "end": "Nov 2026",
     "points": [
-      "Served as Product & Submission Lead for Dispute Autopilot in a 6-person team.",
-      "TODO: describe the problem tackled and system design",
-      "TODO: describe your technical and product contributions"
+      "Part of a team building Dispute Autopilot, an AI agent for handling PayPal payment disputes.",
+      "Owned product and submission: rules compliance, a 40-scenario test set with baseline results, the README, demo video and Devpost submission.",
+      "Coordinated work across team roles and acted as the team representative."
     ]
   }
 ]

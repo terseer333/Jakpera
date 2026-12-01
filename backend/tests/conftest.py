@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.config import Settings
 from app.main import create_app
+from app.routers.contact import limiter
 
 
 @pytest.fixture
@@ -24,6 +25,8 @@ def test_settings() -> Settings:
 
 @pytest.fixture
 def client(test_settings: Settings) -> TestClient:
+    limiter.reset()
     app = create_app(test_settings)
     with TestClient(app) as test_client:
         yield test_client
+    limiter.reset()

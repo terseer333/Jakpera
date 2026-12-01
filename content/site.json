@@ -3,6 +3,8 @@
   "fullName": "TODO: full name",
   "role": "Software Engineer",
   "tagline": "I build reliable backends and clean interfaces — with AI in the loop.",
+  "intro": "Based in Nigeria, building full-stack web applications, Go and Python services, and AI-native engineering workflows.",
+  "contactBlurb": "Whether you have a role, a backend or AI engineering problem, or just want to say hello, my inbox is open.",
   "bio": [
     "TODO: paragraph 1 — introduce your background, engineering focus, and journey in Nigeria.",
     "TODO: paragraph 2 — highlight full-stack work, backend systems, and AI-native engineering workflow."

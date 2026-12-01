@@ -10,7 +10,7 @@ export function useGithubStats() {
     if (!hasConfiguredApi) return undefined;
     let active = true;
 
-    apiFetch('/api/github/stats')
+    apiFetch('/api/github/stats', { timeoutMs: 20000 })
       .then((data) => {
         if (!active) return;
         setStats(data);

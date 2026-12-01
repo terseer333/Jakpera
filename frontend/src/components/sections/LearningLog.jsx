@@ -13,7 +13,7 @@ export function LearningLog() {
   return (
     <section id="learning" aria-labelledby="learning-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
-        <SectionHeading number="05" title="Learning Log" id="learning-heading" />
+        <SectionHeading title="Learning Log" id="learning-heading" />
 
         <ol className="relative space-y-8 border-l border-border pl-6 sm:pl-8">
           {entries.map((entry, index) => (

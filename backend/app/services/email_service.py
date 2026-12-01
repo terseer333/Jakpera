@@ -1,4 +1,3 @@
-import html
 import logging
 import re
 
@@ -18,9 +17,8 @@ class EmailDeliveryError(Exception):
 
 
 def sanitize_plain_text(value: str) -> str:
-    """Strip HTML tags and escape special HTML characters for plain-text output."""
-    stripped = _HTML_TAG_RE.sub("", value)
-    return html.escape(stripped, quote=False).strip()
+    """Strip HTML tags for plain-text email delivery without entity-escaping punctuation."""
+    return _HTML_TAG_RE.sub("", value).strip()
 
 
 async def send_contact_email(payload: ContactRequest, settings: Settings) -> None:

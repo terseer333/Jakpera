@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import time
 from datetime import UTC, datetime, timedelta
@@ -10,6 +11,7 @@ logger = logging.getLogger(__name__)
 
 GITHUB_API_BASE = "https://api.github.com"
 CACHE_TTL_SECONDS = 3600
+FAILURE_COOLDOWN_SECONDS = 600
 MAX_LANGUAGE_REPOS = 30
 TOP_LANGUAGES_LIMIT = 6
 
@@ -31,12 +33,21 @@ class GithubUnavailableError(Exception):
 
 
 class GithubService:
-    def __init__(self, username: str, token: str = "", ttl_seconds: int = CACHE_TTL_SECONDS):
+    def __init__(
+        self,
+        username: str,
+        token: str = "",
+        ttl_seconds: int = CACHE_TTL_SECONDS,
+        failure_cooldown_seconds: int = FAILURE_COOLDOWN_SECONDS,
+    ):
         self.username = username
         self.token = token.strip()
         self.ttl_seconds = ttl_seconds
+        self.failure_cooldown_seconds = failure_cooldown_seconds
         self._cached_stats: GithubStatsResponse | None = None
         self._cached_at: float = 0.0
+        self._last_failure_at: float | None = None
+        self._lock = asyncio.Lock()
 
     def _headers(self) -> dict[str, str]:
         headers = {
@@ -54,22 +65,46 @@ class GithubService:
             and (time.monotonic() - self._cached_at) < self.ttl_seconds
         )
 
+    def _in_failure_cooldown(self) -> bool:
+        return (
+            self._last_failure_at is not None
+            and (time.monotonic() - self._last_failure_at) < self.failure_cooldown_seconds
+        )
+
+    def _fallback_or_raise(self, cause: Exception | None = None) -> GithubStatsResponse:
+        if self._cached_stats is not None:
+            return self._cached_stats
+        if cause is not None:
+            raise GithubUnavailableError("GitHub stats unavailable") from cause
+        raise GithubUnavailableError("GitHub stats unavailable")
+
     async def get_stats(self) -> GithubStatsResponse:
         if self._is_cache_fresh():
             assert self._cached_stats is not None
             return self._cached_stats
 
-        try:
-            stats = await self._fetch_from_github()
-        except Exception as exc:
-            logger.warning("Failed to refresh GitHub stats: %s", type(exc).__name__)
-            if self._cached_stats is not None:
-                return self._cached_stats
-            raise GithubUnavailableError("GitHub stats unavailable") from exc
+        if self._in_failure_cooldown():
+            return self._fallback_or_raise()
 
-        self._cached_stats = stats
-        self._cached_at = time.monotonic()
-        return stats
+        async with self._lock:
+            if self._is_cache_fresh():
+                assert self._cached_stats is not None
+                return self._cached_stats
+
+            if self._in_failure_cooldown():
+                return self._fallback_or_raise()
+
+            try:
+                stats = await self._fetch_from_github()
+            except Exception as exc:
+                logger.warning("Failed to refresh GitHub stats: %s", type(exc).__name__)
+                self._last_failure_at = time.monotonic()
+                return self._fallback_or_raise(exc)
+
+            self._cached_stats = stats
+            self._cached_at = time.monotonic()
+            self._last_failure_at = None
+            return stats
 
     async def _fetch_from_github(self) -> GithubStatsResponse:
         headers = self._headers()

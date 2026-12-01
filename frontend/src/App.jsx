@@ -7,6 +7,7 @@ import { SkipLink } from './components/layout/SkipLink';
 import { SocialRail } from './components/layout/SocialRail';
 import { Loader } from './components/ui/Loader';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
+import { apiFetch, hasConfiguredApi } from './lib/api';
 import { HomePage } from './pages/HomePage';
 
 const ArchivePage = lazy(() =>
@@ -19,6 +20,13 @@ const NotFoundPage = lazy(() =>
 export default function App() {
   const location = useLocation();
   const prefersReducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (!hasConfiguredApi) return undefined;
+    // Wake sleeping Render free-tier backend early before visitor reaches Contact/GitHub.
+    apiFetch('/api/health', { timeoutMs: 60000 }).catch(() => {});
+    return undefined;
+  }, []);
 
   useEffect(() => {
     if (location.hash) {

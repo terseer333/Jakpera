@@ -1,4 +1,4 @@
-import { BookOpen, GitFork, Star, Users } from 'lucide-react';
+import { Activity, BookOpen, Star, Users } from 'lucide-react';
 import { useGithubStats } from '../../hooks/useGithubStats';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -20,7 +20,7 @@ export function GithubStats() {
               {
                 label: 'Contributions (1y)',
                 value: stats.contributions_last_year,
-                icon: GitFork,
+                icon: Activity,
               },
             ]
           : []),
@@ -30,7 +30,7 @@ export function GithubStats() {
   return (
     <section id="github" aria-labelledby="github-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
-        <SectionHeading number="04" title="GitHub Activity" id="github-heading" />
+        <SectionHeading title="GitHub Activity" id="github-heading" />
 
         {loading ? (
           <div aria-busy="true" aria-label="Loading GitHub activity" className="space-y-6">

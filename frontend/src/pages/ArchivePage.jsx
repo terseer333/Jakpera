@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { ProjectLinks } from '../components/sections/FeaturedProjects';
 import { Tag } from '../components/ui/Tag';
 import { useProjects } from '../hooks/useProjects';
-import { isValidUrl, site } from '../lib/content';
+import { formatCategory, isValidUrl, site } from '../lib/content';
 
 export function ArchivePage() {
   const { projects } = useProjects();
@@ -96,11 +96,11 @@ export function ArchivePage() {
                   <td className="py-4 pr-4 align-top font-heading text-base font-semibold text-heading">
                     <div>{project.title}</div>
                     <div className="mt-1 font-sans text-xs font-normal text-text sm:hidden">
-                      {project.category}
+                      {formatCategory(project.category)}
                     </div>
                   </td>
-                  <td className="hidden py-4 pr-4 align-top font-mono text-xs text-text capitalize sm:table-cell">
-                    {project.category}
+                  <td className="hidden py-4 pr-4 align-top font-mono text-xs text-text sm:table-cell">
+                    {formatCategory(project.category)}
                   </td>
                   <td className="hidden py-4 pr-4 align-top md:table-cell">
                     <div className="flex flex-wrap gap-1.5">

@@ -15,7 +15,7 @@ def test_contact_success_sanitizes_html(client):
         json={
             "name": "Ada <b>Lovelace</b>",
             "email": "ada@example.com",
-            "message": "Hello Jiimy, <script>alert(1)</script> let's collaborate on an API!",
+            "message": "Hello Jiimy & team, <script>alert(1)</script> let's collaborate on an API!",
             "website": "",
         },
     )
@@ -29,6 +29,8 @@ def test_contact_success_sanitizes_html(client):
     assert sent_payload["subject"] == "Portfolio: message from Ada Lovelace"
     assert "<script>" not in sent_payload["text"]
     assert "<b>" not in sent_payload["text"]
+    assert "Jiimy & team" in sent_payload["text"]
+    assert "&amp;" not in sent_payload["text"]
 
 
 @respx.mock
@@ -96,19 +98,29 @@ def test_contact_rate_limit_enforced_per_forwarded_ip(client):
         "message": "Checking that five messages per hour limit works properly.",
         "website": "",
     }
-    headers = {"X-Forwarded-For": "203.0.113.42, 10.0.0.1"}
 
-    for _ in range(5):
-        res = client.post("/api/contact", json=payload, headers=headers)
+    # Changing the left-most (client-spoofable) X-Forwarded-For entry must not bypass the limit
+    # when the right-most proxy-appended IP stays the same.
+    for idx in range(5):
+        spoofed_first = f"10.0.0.{idx + 1}"
+        res = client.post(
+            "/api/contact",
+            json=payload,
+            headers={"X-Forwarded-For": f"{spoofed_first}, 203.0.113.42"},
+        )
         assert res.status_code == 200
 
-    limited = client.post("/api/contact", json=payload, headers=headers)
+    limited = client.post(
+        "/api/contact",
+        json=payload,
+        headers={"X-Forwarded-For": "192.0.2.99, 203.0.113.42"},
+    )
     assert limited.status_code == 429
 
-    # Different client IP is not rate-limited
+    # Different right-most proxy IP is not rate-limited
     other_res = client.post(
         "/api/contact",
         json=payload,
-        headers={"X-Forwarded-For": "198.51.100.77"},
+        headers={"X-Forwarded-For": "10.0.0.1, 198.51.100.77"},
     )
     assert other_res.status_code == 200

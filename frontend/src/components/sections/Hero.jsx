@@ -31,8 +31,8 @@ export function Hero() {
         <span
           className={
             prefersReducedMotion
-              ? 'inline-block'
-              : 'inline-block [width:0ch] [animation:typing-whoami_0.75s_steps(8,end)_forwards,blink-caret_0.75s_step-end_2_forwards] overflow-hidden border-r-2 border-accent whitespace-nowrap'
+              ? 'inline-block pr-0.5'
+              : 'inline-block [width:0ch] [animation:typing-whoami_0.75s_steps(8,end)_forwards,blink-caret_0.75s_step-end_2_forwards] overflow-hidden border-r-2 border-accent pr-0.5 whitespace-nowrap'
           }
         >
           $ whoami
@@ -49,17 +49,16 @@ export function Hero() {
 
       <p
         style={staggerStyle(2)}
-        className={`mt-3 font-heading text-[clamp(26px,4.5vw,52px)] leading-[1.12] font-bold tracking-tight text-text ${STAGGER_CLASS}`}
+        className={`mt-3 max-w-3xl font-heading text-[clamp(24px,4vw,44px)] leading-[1.12] font-bold tracking-tight text-text ${STAGGER_CLASS}`}
       >
-        {site.role} — {site.tagline}
+        {site.tagline}
       </p>
 
       <p
         style={staggerStyle(3)}
         className={`mt-6 max-w-xl text-base leading-relaxed text-text sm:text-lg ${STAGGER_CLASS}`}
       >
-        Based in {site.location}, building full-stack web applications, Go and Python services, and
-        AI-native engineering workflows.
+        {site.intro}
       </p>
 
       <div

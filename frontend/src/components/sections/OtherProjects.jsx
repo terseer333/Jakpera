@@ -1,6 +1,7 @@
 import { Folder } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { formatCategory } from '../../lib/content';
 import { Button } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 import { Tag } from '../ui/Tag';
@@ -56,13 +57,13 @@ export function OtherProjects({ projects }) {
                   setSelectedCategory(category);
                   setShowAll(false);
                 }}
-                className={`cursor-pointer rounded border px-3 py-1.5 font-mono text-xs capitalize transition-colors ${
+                className={`cursor-pointer rounded border px-3 py-1.5 font-mono text-xs transition-colors ${
                   active
                     ? 'border-accent bg-accent-soft text-accent'
                     : 'border-border bg-surface text-text hover:border-accent/60 hover:text-heading'
                 }`}
               >
-                {category}
+                {category === 'all' ? 'All' : formatCategory(category)}
               </button>
             );
           })}

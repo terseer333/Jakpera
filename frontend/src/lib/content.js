@@ -6,6 +6,18 @@ import skills from '@content/skills.json';
 
 export { journey, learningLog, projects, site, skills };
 
+export const CATEGORY_LABELS = {
+  ai: 'AI',
+  fullstack: 'Full-stack',
+  backend: 'Backend',
+  frontend: 'Frontend',
+  tool: 'Tool',
+};
+
+export function formatCategory(category) {
+  return CATEGORY_LABELS[category] || category;
+}
+
 export function isTodoValue(value) {
   return typeof value !== 'string' || value.trim().length === 0 || value.trim().startsWith('TODO');
 }

@@ -15,7 +15,7 @@ Any deviation from the Jakpera Portfolio Build Specification (v1) is recorded he
 ## 3. Non-featured Placeholder Entries in `content/projects.json`
 - **Spec reference**: §0 ("Wherever content is missing, put `TODO: ...`") and §6.3 ("Other Noteworthy Projects: grid of non-featured projects... Filter chips by category").
 - **Decision**: Added two clearly marked placeholder entries (`todo-other-project-1` and `todo-other-project-2`, `featured: false`) in `content/projects.json`.
-- **Rationale**: Allows the "Other Noteworthy Projects" card grid and category filter chips to render out of the box without inventing any personal facts. The owner can replace or remove them before launch.
+- **Rationale**: Allows the "Other Noteworthy Projects" card grid and category filter chips to render out of the box without inventing personal facts. The owner can replace or remove them before launch.
 
 ## 4. Python Package `__init__.py` Files
 - **Spec reference**: §3 backend tree lists `app/__init__.py`.
@@ -38,4 +38,28 @@ Any deviation from the Jakpera Portfolio Build Specification (v1) is recorded he
   - `Journey.jsx` animates the active tab indicator via CSS transitions instead of mounting `motion` synchronously.
   - Below-the-fold `<main > section:not(#top)>` elements use `content-visibility: auto; contain-intrinsic-size: auto 600px;` in `frontend/src/styles/index.css`.
   - `ArchivePage` and `NotFoundPage` are code-split with `React.lazy`.
-- **Rationale**: Keeps the initial JS entry chunk at `98.01 kB` gzipped and eliminates initial-load main-thread blocking from off-screen layout and synchronous animation setup, achieving a 94 mobile Lighthouse Performance score.
+- **Rationale**: Keeps the initial JS entry chunk under 100 KB gzipped and eliminates initial-load main-thread blocking from off-screen layout and synchronous animation setup.
+
+## 7. Architect Review Fixes (2026-12-01)
+- **A1 / A2 — Render free-tier cold-start timeouts & early wake-up** (overrides §6.4 universal 4s timeout):
+  - `apiFetch` retains the 4s default timeout, while `Contact.jsx` passes `timeoutMs: 60000` (showing `"Waking up the server — this can take up to a minute on first use…"` after 5s), `useGithubStats.js` passes `timeoutMs: 20000`, and `App.jsx` fires a non-blocking `GET /api/health` (`timeoutMs: 60000`) on mount.
+  - **Rationale**: Prevents false timeout errors / duplicate form submissions and premature GitHub section hiding while a Render free instance wakes up.
+- **A3 — Strict contact response check & static preview fallback**:
+  - `Contact.jsx` treats a submission as successful only when `response?.ok === true` (preventing false success on non-JSON 200 responses returning `null`) and hides the form fields in favor of a direct-email link when `hasConfiguredApi` is false.
+- **A4 — Render `buildFilter` in `render.yaml`**:
+  - Added `buildFilter.paths` (`backend/**` and `content/**`) so edits to `/content/projects.json` also redeploy the backend service.
+- **A5 — `site.json` keys `intro` and `contactBlurb`**:
+  - Moved the Hero intro line and Contact blurb out of JSX components into `content/site.json` (`intro`, `contactBlurb`) to keep `/content` as the single source of truth.
+- **B1 — Right-most `X-Forwarded-For` IP in `get_client_ip`**:
+  - Changed `backend/app/routers/contact.py` to read the right-most `X-Forwarded-For` address appended by Render's proxy so clients cannot spoof the left-most header entry to bypass the 5/hour rate limit.
+- **B2 — GitHub refresh `asyncio.Lock` and 10-minute failure cooldown**:
+  - Added `asyncio.Lock` and a 600s failure cooldown (`FAILURE_COOLDOWN_SECONDS`) in `GithubService` so failed refreshes do not hammer GitHub's 60 req/hr unauthenticated quota on every visitor request.
+- **B3 — Nav-aligned section numbering**:
+  - Numbered only the 4 nav sections (`01. About`, `02. Journey`, `03. Featured Work`, `04. Get In Touch`), making `number` optional on `SectionHeading.jsx` and leaving `GitHub Activity` and `Learning Log` un-numbered.
+- **B4 — Hero tagline sizing & content**:
+  - Updated the Hero secondary heading to display `site.tagline` only (without `site.role`), capped at `clamp(24px, 4vw, 44px)` and `max-w-3xl`.
+- **C1 / C2 / C3 / C4 — Polish & correctness nits**:
+  - Expanded `@keyframes typing-whoami` target width to `calc(8ch + 2px)` with `pr-0.5` so the caret does not clip the final `"i"` of `$ whoami`.
+  - Added `CATEGORY_LABELS` / `formatCategory` in `frontend/src/lib/content.js` (`ai -> "AI"`, `fullstack -> "Full-stack"`, etc.) for `ArchivePage.jsx` and `OtherProjects.jsx`.
+  - Updated `email_service.sanitize_plain_text` to strip HTML tags only without entity-escaping plain text (preserving `&` instead of `&amp;`), while still stripping CR/LF newlines from subjects.
+  - Replaced `GitFork` with `Activity` from `lucide-react` on the GitHub contributions card.

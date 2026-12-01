@@ -1,9 +1,10 @@
 import '@testing-library/jest-dom/vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Contact } from '../components/sections/Contact';
 
 describe('Contact section form', () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -59,6 +60,74 @@ describe('Contact section form', () => {
       expect(screen.getByRole('status')).toHaveTextContent(/message sent/i);
     });
     expect(submitBtn).not.toBeDisabled();
+  });
+
+  it('shows waking message after 5s on slow backend cold start and still succeeds', async () => {
+    vi.useFakeTimers();
+
+    let resolveFetch;
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveFetch = resolve;
+        })
+    );
+
+    render(<Contact />);
+
+    fireEvent.change(screen.getByLabelText(/^name$/i), { target: { value: 'Ada Lovelace' } });
+    fireEvent.change(screen.getByLabelText(/^email$/i), {
+      target: { value: 'ada@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/^message$/i), {
+      target: { value: 'Testing Render cold start behavior on slow initial request.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+    });
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /waking up the server — this can take up to a minute on first use/i
+    );
+
+    await act(async () => {
+      resolveFetch({
+        ok: true,
+        headers: { get: () => 'application/json' },
+        json: async () => ({ ok: true }),
+      });
+    });
+
+    expect(screen.getByRole('status')).toHaveTextContent(/message sent/i);
+  });
+
+  it('treats null payload on 200 response as error instead of false success', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      headers: { get: () => 'text/html' },
+      json: async () => null,
+    });
+
+    render(<Contact />);
+
+    fireEvent.change(screen.getByLabelText(/^name$/i), { target: { value: 'Ada Lovelace' } });
+    fireEvent.change(screen.getByLabelText(/^email$/i), {
+      target: { value: 'ada@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/^message$/i), {
+      target: { value: 'Ensuring non-JSON 200 response never reports false success.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/could not send your message/i);
+    });
+    expect(screen.queryByText(/message sent/i)).not.toBeInTheDocument();
   });
 
   it('announces error when API submission fails', async () => {

@@ -26,6 +26,6 @@
   "seo": {
     "title": "Jakpera",
     "description": "Portfolio of Akpera James Terese, a software engineer in Nigeria building Go, Python and React applications with an AI-native workflow.",
-    "url": "TODO: production site URL"
+    "url": "https://jakpera.vercel.app"
   }
 }

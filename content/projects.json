@@ -71,10 +71,37 @@
     "category": "ai"
   },
   {
-    "slug": "ascii-art-web",
-    "title": "ASCII Art Web",
+    "slug": "jakpera",
+    "title": "Jakpera — This Portfolio",
     "featured": true,
     "order": 4,
+    "summary": "This portfolio: a React front end with a Python FastAPI backend for the contact form, projects API and live GitHub stats. I planned the architecture and wrote the spec, then built it with AI-assisted development and reviewed the result.",
+    "highlights": [
+      "React + Vite + Tailwind front end on Vercel, FastAPI backend on Render",
+      "Automated tests with pytest and Vitest"
+    ],
+    "tech": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Python",
+      "FastAPI",
+      "Vercel",
+      "Render"
+    ],
+    "image": "/images/projects/jakpera.webp",
+    "links": {
+      "github": "https://github.com/terseer333/Jakpera",
+      "live": "https://jakpera.vercel.app"
+    },
+    "year": 2026,
+    "category": "fullstack"
+  },
+  {
+    "slug": "ascii-art-web",
+    "title": "ASCII Art Web",
+    "featured": false,
+    "order": 5,
     "summary": "A Go web server that turns text into ASCII art banners, with a file-export feature for downloading the result as a .txt file.",
     "highlights": [
       "Go net/http and html/template only, with proper 400/404/500 error handling",
@@ -85,33 +112,9 @@
       "net/http",
       "html/template"
     ],
-    "image": "/images/projects/ascii-art-web.webp",
-    "links": {
-      "github": null,
-      "live": null
-    },
-    "year": 2026,
-    "category": "fullstack"
-  },
-  {
-    "slug": "jakpera",
-    "title": "Jakpera — This Portfolio",
-    "featured": false,
-    "order": 5,
-    "summary": "This site. I planned the architecture and wrote the spec, then built it with AI-assisted development and reviewed the result.",
-    "highlights": [
-      "React front end with a Python FastAPI backend",
-      "Automated tests with pytest and Vitest"
-    ],
-    "tech": [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "FastAPI"
-    ],
     "image": "/images/projects/placeholder.webp",
     "links": {
-      "github": "https://github.com/terseer333/Jakpera",
+      "github": null,
       "live": null
     },
     "year": 2026,

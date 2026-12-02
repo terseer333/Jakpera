@@ -3,7 +3,8 @@
 Personal developer portfolio of **Akpera James (Jiimy)**, a software engineer in Nigeria building Go, Python and React applications with an AI-native workflow.
 
 - **Repository:** https://github.com/terseer333/Jakpera
-- **Live site:** _add after deployment_
+- **Live site:** https://jakpera.vercel.app
+- **API:** https://jakpera-api.onrender.com
 
 ---
 

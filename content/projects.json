@@ -4,7 +4,7 @@
     "title": "WeddingHub",
     "featured": true,
     "order": 1,
-    "summary": "A wedding management web app built with Go and PostgreSQL and deployed on Render. Couples invite guests and committee members through links, and each role gets its own dashboard.",
+    "summary": "A wedding management web app built with Go and PostgreSQL and deployed on Vercel. Couples invite guests and committee members through links, and each role gets its own dashboard.",
     "highlights": [
       "Owner, guest and committee dashboards reached through invitation links, plus an admin dashboard",
       "Secure password reset: hashed tokens, 30-minute expiry, rate limiting and email delivery"
@@ -14,12 +14,12 @@
       "PostgreSQL",
       "JavaScript",
       "HTML/CSS",
-      "Render"
+      "Vercel"
     ],
     "image": "/images/projects/weddinghub.webp",
     "links": {
       "github": "https://github.com/terseer333/weddinghub",
-      "live": null
+      "live": "https://weddinghub-bb.vercel.app"
     },
     "year": 2026,
     "category": "fullstack"

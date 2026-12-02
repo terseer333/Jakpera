@@ -113,7 +113,7 @@ def test_github_stats_with_token_and_stale_cache_fallback(test_settings):
         assert ok_resp.json()["contributions_last_year"] == 215
 
         # Expire cache and simulate GitHub outage -> fallback to cached value
-        app.state.github_service._cached_at = 0.0
+        app.state.github_service._cached_at = float("-inf")
         respx.get("https://api.github.com/users/terseer333").mock(return_value=httpx.Response(500))
         fallback_resp = token_client.get("/api/github/stats")
         assert fallback_resp.status_code == 200
@@ -154,7 +154,7 @@ def test_github_failure_cooldown_serves_stale_cache_without_retrying(test_settin
         assert user_route.call_count == 1
 
         # Force cache expiry and fail the refresh
-        app.state.github_service._cached_at = 0.0
+        app.state.github_service._cached_at = float("-inf")
         user_route.mock(return_value=httpx.Response(502))
         assert local_client.get("/api/github/stats").status_code == 200
         assert user_route.call_count == 2

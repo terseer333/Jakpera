@@ -12,18 +12,6 @@ export function Footer() {
         <p className="font-mono text-xs text-text">
           Designed &amp; built by <span className="text-heading">{site.name}</span>
         </p>
-
-        <p className="font-mono text-xs text-text/80">
-          Design inspired by{' '}
-          <a
-            href="https://brittanychiang.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
-          >
-            Brittany Chiang
-          </a>
-        </p>
       </div>
     </footer>
   );

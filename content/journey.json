@@ -3,8 +3,8 @@
     "id": "learn2earn",
     "org": "Learn2Earn NG",
     "title": "Software Engineering Fellow",
-    "url": null,
-    "start": "TODO: YYYY-MM",
+    "url": "https://learn.learn2earn.ng/",
+    "start": "2 Feb 2026",
     "end": null,
     "points": [
       "Building command-line and web projects in Go, including go-reloaded, ascii-art and ascii-art-web.",

@@ -48,27 +48,32 @@
     "category": "ai"
   },
   {
-    "slug": "jimmy",
-    "title": "JIMMY — Personal AI Operating Assistant",
+    "slug": "okada-connect",
+    "title": "Okada Connect",
     "featured": true,
     "order": 3,
-    "summary": "A desktop AI assistant that starts with my laptop and is built around voice: speak to it and it answers aloud, with an optional text box. Work in progress.",
+    "summary": "A ride-request app that connects passengers in Nigerian cities with verified okada riders nearby, so riders stop roaming for fares and passengers stop waiting at the roadside. Passengers request a ride and track the rider live; riders accept first-come-first-served.",
     "highlights": [
-      "Python FastAPI backend with a PySide6 desktop interface",
-      "Voice in, voice out as the core interaction"
+      "Live GPS matching and tracking, race-safe ride acceptance, rider verification and ratings",
+      "FastAPI + PostgreSQL backend with 30 automated tests; React + TypeScript front end"
     ],
     "tech": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
       "Python",
       "FastAPI",
-      "PySide6"
+      "PostgreSQL",
+      "Vercel",
+      "Render"
     ],
-    "image": "/images/projects/jimmy.webp",
+    "image": "/images/projects/okada-connect.webp",
     "links": {
-      "github": "https://github.com/terseer333/jimmy-ai",
-      "live": null
+      "github": "https://github.com/terseer333/okada_connect",
+      "live": "https://okada-connect.vercel.app"
     },
     "year": 2026,
-    "category": "ai"
+    "category": "fullstack"
   },
   {
     "slug": "jakpera",
@@ -98,10 +103,33 @@
     "category": "fullstack"
   },
   {
+    "slug": "jimmy",
+    "title": "JIMMY — Personal AI Operating Assistant",
+    "featured": false,
+    "order": 5,
+    "summary": "A desktop AI assistant that starts with my laptop and is built around voice: speak to it and it answers aloud, with an optional text box. Work in progress.",
+    "highlights": [
+      "Python FastAPI backend with a PySide6 desktop interface",
+      "Voice in, voice out as the core interaction"
+    ],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "PySide6"
+    ],
+    "image": "/images/projects/jimmy.webp",
+    "links": {
+      "github": "https://github.com/terseer333/jimmy-ai",
+      "live": null
+    },
+    "year": 2026,
+    "category": "ai"
+  },
+  {
     "slug": "ascii-art-web",
     "title": "ASCII Art Web",
     "featured": false,
-    "order": 5,
+    "order": 6,
     "summary": "A Go web server that turns text into ASCII art banners, with a file-export feature for downloading the result as a .txt file.",
     "highlights": [
       "Go net/http and html/template only, with proper 400/404/500 error handling",
@@ -119,27 +147,6 @@
     },
     "year": 2026,
     "category": "fullstack"
-  },
-  {
-    "slug": "okada-connect",
-    "title": "Okada Connect",
-    "featured": false,
-    "order": 6,
-    "summary": "A concept for a platform connecting motorcycle-taxi riders with customers, using GPS and location-based rider discovery.",
-    "highlights": [
-      "Interface concepts, login experience and landing-page design"
-    ],
-    "tech": [
-      "Product design",
-      "GPS / location services"
-    ],
-    "image": "/images/projects/placeholder.webp",
-    "links": {
-      "github": "https://github.com/terseer333/okada_connect",
-      "live": null
-    },
-    "year": 2026,
-    "category": "frontend"
   },
   {
     "slug": "go-reloaded",

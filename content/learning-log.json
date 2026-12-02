@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12",
+    "topic": "Shipping Okada Connect",
+    "note": "Hardened and deployed a ride-request app: rider verification, ratings, rate limiting and production config, with FastAPI on Render and React on Vercel.",
+    "link": "https://okada-connect.vercel.app"
+  },
+  {
+    "date": "2026-12",
     "topic": "Building my portfolio end to end",
     "note": "Planning architecture, writing a technical spec and reviewing AI-built React + FastAPI code before deployment.",
     "link": "https://github.com/terseer333/Jakpera"

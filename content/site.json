@@ -6,8 +6,8 @@
   "intro": "Based in Nigeria, building full-stack web applications, Go and Python services, and AI-native engineering workflows.",
   "contactBlurb": "Whether you have an internship or role, a backend or AI engineering problem, or just want to say hello, my inbox is open.",
   "bio": [
-    "I'm Akpera James. I'm a software engineering fellow at Learn2Earn NG, where I build backend and full-stack projects in Go, and I also work with Python and JavaScript. I came into software from engineering: I hold a National Diploma in Mechanical Engineering, and that background shaped how I work — break the problem down, find the fault, fix it properly.",
-    "My recent work includes WeddingHub, a Go and PostgreSQL web app deployed on Render with role-based dashboards and a secure password-reset flow, and Dispute Autopilot, an AI agent for PayPal disputes built with my team at the PayPal AI Hackathon 2026. I work in an AI-native way: I use AI tools to plan, code and research, and I review and test what they produce instead of trusting it blindly."
+    "I'm Akpera James Terese. I'm a software engineering fellow at Learn2Earn NG, where I build backend and full-stack projects in Go, and I also work with Python and JavaScript. I came into software from engineering: I hold a National Diploma in Mechanical Engineering, and that background shaped how I work — break the problem down, find the fault, fix it properly.",
+    "My recent work includes WeddingHub, a Go and PostgreSQL web app deployed on Vercel with role-based dashboards and a secure password-reset flow, and Dispute Autopilot, an AI agent for PayPal disputes built with my team at the PayPal AI Hackathon 2026. I work in an AI-native way: I use AI tools to plan, code and research, and I review and test what they produce instead of trusting it blindly."
   ],
   "location": "Nigeria",
   "email": "terseerterese4@gmail.com",

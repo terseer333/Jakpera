@@ -42,7 +42,7 @@ export function About() {
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-[280px] md:mx-0 md:justify-self-end">
+          <div className="order-first mx-auto w-full max-w-[220px] sm:max-w-[260px] md:order-none md:mx-0 md:max-w-[280px] md:justify-self-end">
             <div className="group relative">
               <div
                 aria-hidden="true"

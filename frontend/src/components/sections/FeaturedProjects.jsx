@@ -87,13 +87,13 @@ export function FeaturedProjects({ projects }) {
 
           return (
             <Reveal key={project.slug}>
-              <article className="relative grid grid-cols-1 items-center overflow-hidden rounded border border-border bg-surface p-6 md:grid-cols-12 md:overflow-visible md:border-0 md:bg-transparent md:p-0">
+              <article className="relative grid grid-cols-1 items-center overflow-hidden rounded border border-border bg-surface md:grid-cols-12 md:overflow-visible md:border-0 md:bg-transparent">
                 <div
-                  className={`group absolute inset-0 md:relative md:inset-auto md:row-start-1 ${
+                  className={`group relative md:row-start-1 ${
                     isReversed ? 'md:col-start-6 md:col-end-13' : 'md:col-start-1 md:col-end-8'
                   }`}
                 >
-                  <div className="relative h-full w-full overflow-hidden rounded border border-border/80 bg-surface md:aspect-[16/10]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/80 bg-surface md:rounded md:border">
                     {primaryUrl ? (
                       <a
                         href={primaryUrl}
@@ -109,13 +109,13 @@ export function FeaturedProjects({ projects }) {
                     )}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-bg/85 md:bg-bg/35 md:transition-opacity md:duration-300 md:group-hover:opacity-0"
+                      className="pointer-events-none absolute inset-0 hidden bg-bg/35 transition-opacity duration-300 group-hover:opacity-0 md:block"
                     />
                   </div>
                 </div>
 
                 <div
-                  className={`relative z-10 md:row-start-1 ${
+                  className={`relative z-10 p-5 sm:p-6 md:row-start-1 md:p-0 ${
                     isReversed
                       ? 'md:col-start-1 md:col-end-7 md:text-left'
                       : 'md:col-start-6 md:col-end-13 md:text-right'

@@ -121,7 +121,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
-        <SectionHeading number="04" title="Get In Touch" id="contact-heading" />
+        <SectionHeading title="Get In Touch" id="contact-heading" />
 
         <div className="mx-auto max-w-2xl">
           <p className="mb-8 text-base leading-relaxed text-text sm:text-lg">{site.contactBlurb}</p>

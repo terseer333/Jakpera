@@ -62,7 +62,7 @@ export function FeaturedProjects({ projects }) {
   return (
     <section id="work" aria-labelledby="work-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
-        <SectionHeading number="03" title="Featured Work" id="work-heading" />
+        <SectionHeading title="Featured Work" id="work-heading" />
       </Reveal>
 
       <div className="space-y-16 md:space-y-24">

@@ -9,7 +9,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
-        <SectionHeading number="01" title="About" id="about-heading" />
+        <SectionHeading title="About" id="about-heading" />
 
         <div className="grid gap-12 md:grid-cols-[3fr_2fr] md:items-start">
           <div className="space-y-5 text-base leading-relaxed text-text sm:text-[17px]">

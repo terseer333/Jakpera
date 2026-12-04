@@ -38,7 +38,7 @@ export function Journey() {
   return (
     <section id="journey" aria-labelledby="journey-heading" className="py-[80px] md:py-[100px]">
       <Reveal>
-        <SectionHeading number="02" title="Journey" id="journey-heading" />
+        <SectionHeading title="Journey" id="journey-heading" />
 
         <div className="flex flex-col gap-8 md:flex-row md:items-start">
           <div

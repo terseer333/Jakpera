@@ -12,12 +12,13 @@ function renderHeader(initialPath = '/') {
 }
 
 describe('Header & MobileMenu', () => {
-  it('renders numbered navigation links and Resume button', () => {
+  it('renders navigation links without numbering and Resume button', () => {
     renderHeader();
     expect(screen.getByText('About')).toBeInTheDocument();
     expect(screen.getByText('Journey')).toBeInTheDocument();
     expect(screen.getByText('Work')).toBeInTheDocument();
     expect(screen.getByText('Contact')).toBeInTheDocument();
+    expect(screen.queryByText(/0[1-4]\./)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /résumé/i })).toBeInTheDocument();
   });
 

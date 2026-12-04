@@ -7,10 +7,10 @@ import { Button } from '../ui/Button';
 import { MobileMenu } from './MobileMenu';
 
 const NAV_ITEMS = [
-  { id: 'about', number: '01', label: 'About' },
-  { id: 'journey', number: '02', label: 'Journey' },
-  { id: 'work', number: '03', label: 'Work' },
-  { id: 'contact', number: '04', label: 'Contact' },
+  { id: 'about', label: 'About' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'work', label: 'Work' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export function Header() {
@@ -125,7 +125,6 @@ export function Header() {
                         isActive ? 'text-accent' : 'text-heading hover:text-accent'
                       }`}
                     >
-                      <span className="mr-1 text-accent">{item.number}.</span>
                       <span>{item.label}</span>
                     </Link>
                   </li>

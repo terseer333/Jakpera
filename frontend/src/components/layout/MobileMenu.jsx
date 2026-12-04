@@ -93,9 +93,8 @@ export function MobileMenu({ isOpen, onClose, navItems, returnFocusRef, onNavCli
                     onNavClick(event, item.id);
                     onClose();
                   }}
-                  className="flex flex-col gap-1 font-mono text-base text-heading transition-colors hover:text-accent"
+                  className="block font-mono text-base text-heading transition-colors hover:text-accent"
                 >
-                  <span className="text-xs text-accent">{item.number}.</span>
                   <span>{item.label}</span>
                 </Link>
               </li>
